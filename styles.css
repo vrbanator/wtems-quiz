@@ -30,3 +30,47 @@ button{
     border:none;
     border-radius:5px;
 }
+.question-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+
+.question{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.answer-option{
+    display:block;
+    background:#f5f5f5;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.answer-option input{
+    margin-right:10px;
+}
+
+.leaderboard{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+
+.leaderboard-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.leaderboard-row:last-child{
+    border-bottom:none;
+}
