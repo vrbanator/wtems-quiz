@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>EMS Quiz</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    max-width:600px;
+    margin:50px auto;
+    padding:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>EMS Quiz</h1>
+
+<p>Join a quiz session.</p>
+
+<input
+    id="playerName"
+    placeholder="Your Name">
+
+<input
+    id="sessionCode"
+    placeholder="Session Code">
+
+<button onclick="joinSession()">
+Join Session
+</button>
+
+<script>
+
+function joinSession(){
+
+    const name =
+      document.getElementById('playerName').value;
+
+    const code =
+      document.getElementById('sessionCode').value;
+
+    localStorage.setItem("playerName",name);
+    localStorage.setItem("sessionCode",code);
+
+    window.location =
+      "session.html";
+
+}
+
+</script>
+
+</body>
+</html>
