@@ -17,57 +17,64 @@
 
 <div class="container">
 
-  <h1>EMS Quiz</h1>
+  <h1 id="quizTitle">
+    Loading Quiz...
+  </h1>
 
-  <h2>Question 1 of 10</h2>
+  <h2 id="questionNumber">
+    Question
+  </h2>
 
   <div class="question-card">
 
-    <p class="question">
-      What is the normal adult respiratory rate?
+    <p
+      class="question"
+      id="questionText">
+      Loading...
     </p>
 
     <label class="answer-option">
-      <input type="radio"
-             name="answer"
-             value="A">
-      8-10
+      <input
+        type="radio"
+        name="answer"
+        value="A">
+      <span id="answerA"></span>
     </label>
 
     <label class="answer-option">
-      <input type="radio"
-             name="answer"
-             value="B">
-      12-20
+      <input
+        type="radio"
+        name="answer"
+        value="B">
+      <span id="answerB"></span>
     </label>
 
     <label class="answer-option">
-      <input type="radio"
-             name="answer"
-             value="C">
-      20-30
+      <input
+        type="radio"
+        name="answer"
+        value="C">
+      <span id="answerC"></span>
     </label>
 
     <label class="answer-option">
-      <input type="radio"
-             name="answer"
-             value="D">
-      30-40
+      <input
+        type="radio"
+        name="answer"
+        value="D">
+      <span id="answerD"></span>
     </label>
 
   </div>
 
-  <button>
+  <button onclick="submitAnswer()">
     Submit Answer
   </button>
 
 </div>
 
-</body>
+<script type="module" src="script.js"></script>
 
-<script
-  type="module"
-  src="script.js">
-</script>
+</body>
 
 </html>
