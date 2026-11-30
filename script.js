@@ -254,15 +254,16 @@ window.joinSession = async function() {
 let currentQuiz = null;
 let currentQuestionIndex = 0;
 
-window.loadQuiz = async function() {
+let currentQuiz = null;
+let currentQuestionIndex = 0;
+
+window.loadQuiz = async function () {
 
   const sessionCode =
     localStorage.getItem(
       "sessionCode"
     );
 
-  alert("Session Code: " + sessionCode);
-  
   const sessionRef =
     doc(
       db,
@@ -280,6 +281,9 @@ window.loadQuiz = async function() {
     alert(
       "Session not found."
     );
+
+    window.location =
+      "index.html";
 
     return;
   }
@@ -336,9 +340,10 @@ function loadQuestion() {
     "answerD"
   ).innerText =
     question.answerD;
+
 }
 
-window.submitAnswer = function() {
+window.submitAnswer = function () {
 
   const selected =
     document.querySelector(
@@ -354,29 +359,6 @@ window.submitAnswer = function() {
     return;
   }
 
-  const question =
-    currentQuiz.questions[
-      currentQuestionIndex
-    ];
-
-  const correct =
-    selected.value ===
-    question.correct;
-
-  if (correct) {
-
-    alert(
-      "Correct!"
-    );
-
-  } else {
-
-    alert(
-      "Incorrect!"
-    );
-
-  }
-
   currentQuestionIndex++;
 
   if (
@@ -384,12 +366,16 @@ window.submitAnswer = function() {
     currentQuiz.questions.length
   ) {
 
-    alert(
-      "Quiz Complete!"
+    localStorage.removeItem(
+      "sessionCode"
+    );
+
+    localStorage.removeItem(
+      "playerName"
     );
 
     window.location =
-      "leaderboard.html";
+      "index.html";
 
     return;
   }
@@ -399,20 +385,19 @@ window.submitAnswer = function() {
       'input[name="answer"]'
     )
     .forEach(
-      r => r.checked = false
+      radio =>
+        radio.checked = false
     );
 
   loadQuestion();
 
 };
 
-alert(window.location.pathname);
-
 if (
-  window.location.pathname.includes("session.html")
+  document.getElementById(
+    "quizTitle"
+  )
 ) {
-
-  alert("Loading quiz");
 
   loadQuiz();
 
