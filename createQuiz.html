@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 
 <meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+      content="width=device-width, initial-scale=1">
 
 <title>Create EMS Quiz</title>
 
@@ -16,25 +17,33 @@
 
 <div class="container">
 
-<h1>Create EMS Quiz</h1>
+  <h1>Create EMS Quiz</h1>
 
-<input
-  placeholder="Quiz Name">
+  <input
+    id="quizName"
+    placeholder="Quiz Name">
 
-<input
-  placeholder="Number of Questions">
+  <input
+    id="questionCount"
+    type="number"
+    min="1"
+    max="50"
+    placeholder="Number of Questions">
 
-<button>
-Create Quiz
-</button>
+  <button onclick="generateQuestions()">
+    Generate Questions
+  </button>
+
+  <div id="questionContainer"></div>
+
+  <button onclick="saveQuiz()">
+    Save Quiz
+  </button>
 
 </div>
 
+<script type="module" src="script.js"></script>
+
 </body>
 
-<script
-  type="module"
-  src="script.js">
-</script>
-      
 </html>
