@@ -6,7 +6,6 @@ import {
   doc,
   setDoc,
   getDoc,
-  updateDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -28,6 +27,10 @@ const db =
   getFirestore(app);
 
 window.db = db;
+
+let currentQuiz = null;
+let currentQuestionIndex = 0;
+let playerScore = 0;
 
 window.generateQuestions = function () {
 
@@ -251,9 +254,6 @@ window.joinSession = async function() {
 
 };
 
-let currentQuiz = null;
-let currentQuestionIndex = 0;
-
 window.loadQuiz = async function () {
 
   const sessionCode =
@@ -303,6 +303,16 @@ function loadQuestion() {
     currentQuiz.questions[
       currentQuestionIndex
     ];
+
+  const correct =
+  selected.value ===
+  question.correct;
+
+if (correct) {
+
+  playerScore++;
+
+}
 
   document.getElementById(
     "questionNumber"
@@ -359,24 +369,72 @@ window.submitAnswer = function () {
   currentQuestionIndex++;
 
   if (
-    currentQuestionIndex >=
-    currentQuiz.questions.length
-  ) {
+  currentQuestionIndex >=
+  currentQuiz.questions.length
+) {
 
-    localStorage.removeItem(
+  savePlayerScore();
+
+  return;
+}
+
+async function savePlayerScore() {
+
+  const sessionCode =
+    localStorage.getItem(
       "sessionCode"
     );
 
-    localStorage.removeItem(
+  const playerName =
+    localStorage.getItem(
       "playerName"
     );
 
-    window.location =
-      "index.html";
+  await setDoc(
 
-    return;
-  }
+    doc(
+      db,
+      "sessions",
+      sessionCode,
+      "players",
+      playerName
+    ),
 
+    {
+
+      name: playerName,
+
+      score: playerScore,
+
+      completed: true,
+
+      completedAt:
+        new Date().toISOString()
+
+    }
+
+  );
+
+  alert(
+    "Quiz Complete!\n\nScore: " +
+    playerScore +
+    " / " +
+    currentQuiz.questions.length
+  );
+
+  localStorage.removeItem(
+    "sessionCode"
+  );
+
+  localStorage.removeItem(
+    "playerName"
+  );
+
+  window.location =
+    "index.html";
+
+}
+  
   document
     .querySelectorAll(
       'input[name="answer"]'
@@ -399,3 +457,4 @@ if (
   loadQuiz();
 
 }
+
