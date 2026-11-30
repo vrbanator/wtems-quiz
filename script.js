@@ -261,11 +261,6 @@ window.loadQuiz = async function () {
       "sessionCode"
     );
 
-  console.log(
-    "Session Code:",
-    sessionCode
-  );
-
   const sessionRef =
     doc(
       db,
@@ -277,11 +272,6 @@ window.loadQuiz = async function () {
     await getDoc(
       sessionRef
     );
-
-  console.log(
-    "Document Exists:",
-    sessionSnap.exists()
-  );
 
   if (!sessionSnap.exists()) {
 
@@ -297,8 +287,6 @@ window.loadQuiz = async function () {
 
   currentQuiz =
     sessionSnap.data();
-
-  console.log(currentQuiz);
 
   document.getElementById(
     "quizTitle"
@@ -407,8 +395,6 @@ if (
     "quizTitle"
   )
 ) {
-
-  console.log("Session page detected");
 
   loadQuiz();
 
