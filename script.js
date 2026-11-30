@@ -254,9 +254,6 @@ window.joinSession = async function() {
 let currentQuiz = null;
 let currentQuestionIndex = 0;
 
-let currentQuiz = null;
-let currentQuestionIndex = 0;
-
 window.loadQuiz = async function () {
 
   const sessionCode =
