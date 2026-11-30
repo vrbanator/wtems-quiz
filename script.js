@@ -304,16 +304,6 @@ function loadQuestion() {
       currentQuestionIndex
     ];
 
-  const correct =
-  selected.value ===
-  question.correct;
-
-if (correct) {
-
-  playerScore++;
-
-}
-
   document.getElementById(
     "questionNumber"
   ).innerText =
@@ -350,7 +340,7 @@ if (correct) {
 
 }
 
-window.submitAnswer = function () {
+window.submitAnswer = async function () {
 
   const selected =
     document.querySelector(
@@ -364,19 +354,49 @@ window.submitAnswer = function () {
     );
 
     return;
+
+  }
+
+  const question =
+    currentQuiz.questions[
+      currentQuestionIndex
+    ];
+
+  const correct =
+    selected.value ===
+    question.correct;
+
+  if (correct) {
+
+    playerScore++;
+
   }
 
   currentQuestionIndex++;
 
   if (
-  currentQuestionIndex >=
-  currentQuiz.questions.length
-) {
+    currentQuestionIndex >=
+    currentQuiz.questions.length
+  ) {
 
-  savePlayerScore();
+    await savePlayerScore();
 
-  return;
-}
+    return;
+
+  }
+
+  document
+    .querySelectorAll(
+      'input[name="answer"]'
+    )
+    .forEach(
+      radio =>
+        radio.checked = false
+    );
+
+  loadQuestion();
+
+};
 
 async function savePlayerScore() {
 
@@ -391,7 +411,6 @@ async function savePlayerScore() {
     );
 
   await setDoc(
-
     doc(
       db,
       "sessions",
@@ -399,20 +418,13 @@ async function savePlayerScore() {
       "players",
       playerName
     ),
-
     {
-
       name: playerName,
-
       score: playerScore,
-
       completed: true,
-
       completedAt:
         new Date().toISOString()
-
     }
-
   );
 
   alert(
@@ -434,19 +446,6 @@ async function savePlayerScore() {
     "index.html";
 
 }
-  
-  document
-    .querySelectorAll(
-      'input[name="answer"]'
-    )
-    .forEach(
-      radio =>
-        radio.checked = false
-    );
-
-  loadQuestion();
-
-};
 
 if (
   document.getElementById(
