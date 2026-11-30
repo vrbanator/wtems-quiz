@@ -5,7 +5,8 @@ import {
   getFirestore,
   doc,
   setDoc,
-  getDoc
+  getDoc,
+  updateDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
