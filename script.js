@@ -399,6 +399,8 @@ if (
   )
 ) {
 
+  console.log("Session page detected");
+
   loadQuiz();
 
 }
