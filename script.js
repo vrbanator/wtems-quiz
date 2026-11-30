@@ -2,7 +2,9 @@ import { initializeApp }
   from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
 import {
-  getFirestore
+  getFirestore,
+  doc,
+  setDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -97,3 +99,89 @@ window.generateQuestions = function () {
     }
 
 };
+
+function generateSessionCode() {
+
+    const chars =
+      "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    let code = "";
+
+    for(let i = 0; i < 6; i++){
+
+        code += chars[
+          Math.floor(
+            Math.random() *
+            chars.length
+          )
+        ];
+
+    }
+
+    return code;
+
+}
+
+window.saveQuiz = async function() {
+
+    const quizName =
+      document.getElementById(
+        "quizName"
+      ).value;
+
+    const sessionCode =
+      generateSessionCode();
+
+    const questionBoxes =
+      document.querySelectorAll(
+        ".question-box"
+      );
+
+    let questions = [];
+
+    questionBoxes.forEach(box => {
+
+        questions.push({
+
+            question:
+              box.querySelector(".question").value,
+
+            answerA:
+              box.querySelector(".answerA").value,
+
+            answerB:
+              box.querySelector(".answerB").value,
+
+            answerC:
+              box.querySelector(".answerC").value,
+
+            answerD:
+              box.querySelector(".answerD").value,
+
+            correct:
+              box.querySelector(".correctAnswer").value
+
+        });
+
+    });
+
+    await setDoc(
+      doc(db,"sessions",sessionCode),
+      {
+
+        quizName: quizName,
+
+        createdAt:
+          new Date().toISOString(),
+
+        questions: questions
+
+      }
+    );
+
+    alert(
+      "Quiz Saved.\n\nSession Code: "
+      + sessionCode
+    );
+
+}
