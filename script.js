@@ -399,12 +399,13 @@ window.submitAnswer = function() {
 
 };
 
+alert(window.location.pathname);
+
 if (
-  window.location.pathname
-    .includes(
-      "session.html"
-    )
+  window.location.pathname.includes("session.html")
 ) {
+
+  alert("Loading quiz");
 
   loadQuiz();
 
