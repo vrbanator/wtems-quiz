@@ -245,3 +245,167 @@ window.joinSession = async function() {
     "session.html";
 
 };
+
+let currentQuiz = null;
+let currentQuestionIndex = 0;
+
+window.loadQuiz = async function() {
+
+  const sessionCode =
+    localStorage.getItem(
+      "sessionCode"
+    );
+
+  const sessionRef =
+    doc(
+      db,
+      "sessions",
+      sessionCode
+    );
+
+  const sessionSnap =
+    await getDoc(
+      sessionRef
+    );
+
+  if (!sessionSnap.exists()) {
+
+    alert(
+      "Session not found."
+    );
+
+    return;
+  }
+
+  currentQuiz =
+    sessionSnap.data();
+
+  document.getElementById(
+    "quizTitle"
+  ).innerText =
+    currentQuiz.quizName;
+
+  loadQuestion();
+
+};
+
+function loadQuestion() {
+
+  const question =
+    currentQuiz.questions[
+      currentQuestionIndex
+    ];
+
+  document.getElementById(
+    "questionNumber"
+  ).innerText =
+    `Question ${
+      currentQuestionIndex + 1
+    } of ${
+      currentQuiz.questions.length
+    }`;
+
+  document.getElementById(
+    "questionText"
+  ).innerText =
+    question.question;
+
+  document.getElementById(
+    "answerA"
+  ).innerText =
+    question.answerA;
+
+  document.getElementById(
+    "answerB"
+  ).innerText =
+    question.answerB;
+
+  document.getElementById(
+    "answerC"
+  ).innerText =
+    question.answerC;
+
+  document.getElementById(
+    "answerD"
+  ).innerText =
+    question.answerD;
+}
+
+window.submitAnswer = function() {
+
+  const selected =
+    document.querySelector(
+      'input[name="answer"]:checked'
+    );
+
+  if (!selected) {
+
+    alert(
+      "Please select an answer."
+    );
+
+    return;
+  }
+
+  const question =
+    currentQuiz.questions[
+      currentQuestionIndex
+    ];
+
+  const correct =
+    selected.value ===
+    question.correct;
+
+  if (correct) {
+
+    alert(
+      "Correct!"
+    );
+
+  } else {
+
+    alert(
+      "Incorrect!"
+    );
+
+  }
+
+  currentQuestionIndex++;
+
+  if (
+    currentQuestionIndex >=
+    currentQuiz.questions.length
+  ) {
+
+    alert(
+      "Quiz Complete!"
+    );
+
+    window.location =
+      "leaderboard.html";
+
+    return;
+  }
+
+  document
+    .querySelectorAll(
+      'input[name="answer"]'
+    )
+    .forEach(
+      r => r.checked = false
+    );
+
+  loadQuestion();
+
+};
+
+if (
+  window.location.pathname
+    .includes(
+      "session.html"
+    )
+) {
+
+  loadQuiz();
+
+}
