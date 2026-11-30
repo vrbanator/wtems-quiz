@@ -4,7 +4,8 @@ import { initializeApp }
 import {
   getFirestore,
   doc,
-  setDoc
+  setDoc,
+  getDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -185,3 +186,61 @@ window.saveQuiz = async function() {
     );
 
 }
+
+window.joinSession = async function() {
+
+  const playerName =
+    document.getElementById(
+      "playerName"
+    ).value;
+
+  const sessionCode =
+    document.getElementById(
+      "sessionCode"
+    ).value
+      .toUpperCase();
+
+  if (!playerName || !sessionCode) {
+
+    alert(
+      "Please enter your name and session code."
+    );
+
+    return;
+
+  }
+
+  const sessionRef =
+    doc(
+      db,
+      "sessions",
+      sessionCode
+    );
+
+  const sessionSnap =
+    await getDoc(sessionRef);
+
+  if (!sessionSnap.exists()) {
+
+    alert(
+      "Session not found."
+    );
+
+    return;
+
+  }
+
+  localStorage.setItem(
+    "playerName",
+    playerName
+  );
+
+  localStorage.setItem(
+    "sessionCode",
+    sessionCode
+  );
+
+  window.location =
+    "session.html";
+
+};
