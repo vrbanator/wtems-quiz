@@ -223,11 +223,6 @@ window.joinSession = async function() {
 
   const sessionSnap =
     await getDoc(sessionRef);
-
-  alert(
-  "Document Exists: " +
-  sessionSnap.exists()
-);
   
   if (!sessionSnap.exists()) {
 
