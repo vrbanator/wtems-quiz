@@ -24,3 +24,76 @@ const db =
   getFirestore(app);
 
 window.db = db;
+
+window.generateQuestions = function () {
+
+    const count =
+        parseInt(
+            document.getElementById(
+                "questionCount"
+            ).value
+        );
+
+    const container =
+        document.getElementById(
+            "questionContainer"
+        );
+
+    container.innerHTML = "";
+
+    for (let i = 1; i <= count; i++) {
+
+        container.innerHTML += `
+
+            <div class="question-box">
+
+                <h3>
+                    Question ${i}
+                </h3>
+
+                <input
+                    class="question"
+                    placeholder="Question text">
+
+                <input
+                    class="answerA"
+                    placeholder="Answer A">
+
+                <input
+                    class="answerB"
+                    placeholder="Answer B">
+
+                <input
+                    class="answerC"
+                    placeholder="Answer C">
+
+                <input
+                    class="answerD"
+                    placeholder="Answer D">
+
+                <select class="correctAnswer">
+
+                    <option value="A">
+                        A
+                    </option>
+
+                    <option value="B">
+                        B
+                    </option>
+
+                    <option value="C">
+                        C
+                    </option>
+
+                    <option value="D">
+                        D
+                    </option>
+
+                </select>
+
+            </div>
+
+        `;
+    }
+
+};
