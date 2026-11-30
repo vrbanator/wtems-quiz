@@ -256,6 +256,8 @@ window.loadQuiz = async function() {
       "sessionCode"
     );
 
+  alert("Session Code: " + sessionCode);
+  
   const sessionRef =
     doc(
       db,
