@@ -560,8 +560,8 @@ html += `
 
   <div class="leaderboard-row ${rowClass}">
 
-    <span>
-      ${" ",player.name}
+    <span class="player-name">
+      ${player.name}
     </span>
 
     <span>
