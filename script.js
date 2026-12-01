@@ -564,7 +564,7 @@ html += `
       ${player.name}
     </span>
 
-    <span>
+    <span class="player-score">
       ${player.score}
     </span>
 
