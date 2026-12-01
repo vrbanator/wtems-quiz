@@ -82,6 +82,10 @@ button{
   padding-left:10px;
 }
 
+.player-score{
+  padding-right:10px;
+}
+
 .first-place{
   background:#FFD700;
   color:black;
