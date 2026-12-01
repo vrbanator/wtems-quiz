@@ -78,6 +78,10 @@ button{
     border-bottom:1px solid #ddd;
 }
 
+.player-name{
+  padding-left:10px;
+}
+
 .first-place{
   background:#FFD700;
   color:black;
