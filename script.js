@@ -251,6 +251,56 @@ window.joinSession = async function() {
 
 };
 
+window.viewLeaderboard = async function() {
+
+  const sessionCode =
+    document.getElementById(
+      "sessionCode"
+    ).value
+      .toUpperCase();
+
+  if (!sessionCode) {
+
+    alert(
+      "Please enter a session code."
+    );
+
+    return;
+
+  }
+
+  const sessionRef =
+    doc(
+      db,
+      "sessions",
+      sessionCode
+    );
+
+  const sessionSnap =
+    await getDoc(
+      sessionRef
+    );
+
+  if (!sessionSnap.exists()) {
+
+    alert(
+      "Session not found."
+    );
+
+    return;
+
+  }
+
+  localStorage.setItem(
+    "sessionCode",
+    sessionCode
+  );
+
+  window.location =
+    "leaderboard.html";
+
+};
+
 window.loadQuiz = async function () {
 
   const sessionCode =
