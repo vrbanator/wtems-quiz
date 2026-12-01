@@ -584,22 +584,14 @@ html += `
 };
 
 if (
-  document.getElementById(
-    "leaderboardContainer"
-  )
+  document.getElementById("leaderboardContainer")
 ) {
-
   loadLeaderboard();
-
 }
 
 if (
-  document.getElementById(
-    "quizTitle"
-  )
+  document.getElementById("questionText")
 ) {
-
   loadQuiz();
-
 }
 
