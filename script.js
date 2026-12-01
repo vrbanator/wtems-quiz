@@ -6,6 +6,8 @@ import {
   doc,
   setDoc,
   getDoc,
+  collection,
+  getDocs
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -430,15 +432,114 @@ async function savePlayerScore() {
   );
 
   localStorage.removeItem(
-    "sessionCode"
-  );
-
-  localStorage.removeItem(
     "playerName"
   );
 
   window.location =
     "index.html";
+
+}
+
+window.loadLeaderboard =
+async function() {
+
+  const sessionCode =
+    localStorage.getItem(
+      "sessionCode"
+    );
+
+  const sessionSnap =
+    await getDoc(
+      doc(
+        db,
+        "sessions",
+        sessionCode
+      )
+    );
+
+  const sessionData =
+    sessionSnap.data();
+
+  document.getElementById(
+    "quizTitle"
+  ).innerText =
+    sessionData.quizName;
+
+  const playersSnapshot =
+    await getDocs(
+      collection(
+        db,
+        "sessions",
+        sessionCode,
+        "players"
+      )
+    );
+
+  let players = [];
+
+  playersSnapshot.forEach(doc => {
+
+    players.push(
+      doc.data()
+    );
+
+  });
+
+  players.sort(
+    (a,b) =>
+      b.score - a.score
+  );
+
+  let html = "";
+
+  players.forEach(
+    (player,index) => {
+
+let rowClass = "";
+
+if(index === 0)
+  rowClass = "first-place";
+
+else if(index === 1)
+  rowClass = "second-place";
+
+else if(index === 2)
+  rowClass = "third-place";
+
+html += `
+
+  <div class="leaderboard-row ${rowClass}">
+
+    <span>
+      ${player.name}
+    </span>
+
+    <span>
+      ${player.score}
+    </span>
+
+  </div>
+
+`;
+
+
+    }
+  );
+
+  document.getElementById(
+    "leaderboardContainer"
+  ).innerHTML =
+    html;
+
+};
+
+if (
+  document.getElementById(
+    "leaderboardContainer"
+  )
+) {
+
+  loadLeaderboard();
 
 }
 
