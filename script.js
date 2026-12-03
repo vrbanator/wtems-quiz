@@ -132,22 +132,6 @@ function generateSessionCode() {
 
 window.saveQuiz = async function() {
 
-await setDoc(
-  doc(db,"sessions",sessionCode),
-  {
-
-    quizName: quizName,
-
-    active: true,
-
-    createdAt:
-      new Date().toISOString(),
-
-    questions: questions
-
-  }
-);
-
   
     const quizName =
       document.getElementById(
@@ -195,6 +179,8 @@ await setDoc(
       {
 
         quizName: quizName,
+
+        active: true,
 
         createdAt:
           new Date().toISOString(),
