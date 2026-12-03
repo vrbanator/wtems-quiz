@@ -7,7 +7,8 @@ import {
   setDoc,
   getDoc,
   collection,
-  getDocs
+  getDocs,
+  deleteDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
@@ -210,6 +211,29 @@ await setDoc(
 
 }
 
+window.deleteQuiz =
+async function(sessionCode) {
+
+  const confirmed =
+    confirm(
+      `Delete quiz ${sessionCode}?`
+    );
+
+  if (!confirmed)
+    return;
+
+  await deleteDoc(
+    doc(
+      db,
+      "sessions",
+      sessionCode
+    )
+  );
+
+  loadSessions();
+
+}
+
 window.loadSessions =
 async function() {
 
@@ -241,29 +265,42 @@ async function() {
       return;
     }
 
-    html += `
+   html += `
 
-      <div class="session-card">
+  <div class="session-card">
 
-        <h3>
-          ${session.quizName}
-        </h3>
+    <h3>
+      ${session.quizName}
+    </h3>
 
-        <p>
-          Code:
-          ${docSnap.id}
-        </p>
+    <p>
+      Code: ${docSnap.id}
+    </p>
 
+    <button
+      onclick="joinByCode('${docSnap.id}')">
+
+      Join Quiz
+
+    </button>
+
+    ${
+      adminMode
+      ? `
         <button
-          onclick="joinByCode('${docSnap.id}')">
+          class="delete-btn"
+          onclick="deleteQuiz('${docSnap.id}')">
 
-          Join Quiz
+          Delete Quiz
 
         </button>
+      `
+      : ""
+    }
 
-      </div>
+  </div>
 
-    `;
+`;
 
   });
 
@@ -712,6 +749,16 @@ if (
     "sessionList"
   )
 ) {
+
+  loadSessions();
+
+}
+
+let adminMode = false;
+
+window.toggleAdminMode = function() {
+
+  adminMode = !adminMode;
 
   loadSessions();
 
