@@ -131,6 +131,23 @@ function generateSessionCode() {
 
 window.saveQuiz = async function() {
 
+await setDoc(
+  doc(db,"sessions",sessionCode),
+  {
+
+    quizName: quizName,
+
+    active: true,
+
+    createdAt:
+      new Date().toISOString(),
+
+    questions: questions
+
+  }
+);
+
+  
     const quizName =
       document.getElementById(
         "quizName"
@@ -192,6 +209,101 @@ window.saveQuiz = async function() {
     );
 
 }
+
+window.loadSessions =
+async function() {
+
+  const sessionList =
+    document.getElementById(
+      "sessionList"
+    );
+
+  if (!sessionList) {
+    return;
+  }
+
+  const snapshot =
+    await getDocs(
+      collection(
+        db,
+        "sessions"
+      )
+    );
+
+  let html = "";
+
+  snapshot.forEach(docSnap => {
+
+    const session =
+      docSnap.data();
+
+    if (!session.active) {
+      return;
+    }
+
+    html += `
+
+      <div class="session-card">
+
+        <h3>
+          ${session.quizName}
+        </h3>
+
+        <p>
+          Code:
+          ${docSnap.id}
+        </p>
+
+        <button
+          onclick="joinByCode('${docSnap.id}')">
+
+          Join Quiz
+
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+  sessionList.innerHTML =
+    html;
+
+};
+
+window.joinByCode =
+function(sessionCode) {
+
+  const playerName =
+    document.getElementById(
+      "playerName"
+    ).value;
+
+  if (!playerName) {
+
+    alert(
+      "Please enter your name."
+    );
+
+    return;
+
+  }
+
+  localStorage.setItem(
+    "playerName",
+    playerName
+  );
+
+  localStorage.setItem(
+    "sessionCode",
+    sessionCode
+  );
+
+  window.location =
+    "session.html";
+
+};
 
 window.joinSession = async function() {
 
@@ -593,5 +705,15 @@ if (
   document.getElementById("questionText")
 ) {
   loadQuiz();
+}
+
+if (
+  document.getElementById(
+    "sessionList"
+  )
+) {
+
+  loadSessions();
+
 }
 
